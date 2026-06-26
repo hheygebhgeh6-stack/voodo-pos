@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كاشير مبيعات | فودو - VOODOO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; }
+        .navbar { background-color: #111 !important; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .menu-section { max-height: 85vh; overflow-y: auto; padding-left: 5px; }
+        .receipt-section { background: #fff; border-radius: 15px; box-shadow: 0 4px 25px rgba(0,0,0,0.06); min-height: 85vh; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #eef2f5; }
+        .category-title { background: linear-gradient(135deg, #ff416c, #ff4b2b); color: #fff; padding: 12px; border-radius: 10px; font-weight: bold; margin-top: 25px; font-size: 1.1rem; }
+        .item-btn { border: 1px solid #e0e0e0; background: #fff; transition: all 0.2s ease-in-out; border-radius: 12px; text-align: right; height: 100%; width: 100%; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .item-btn:hover { background-color: #fff5f5; border-color: #ff4b2b; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,75,43,0.1); }
+        .price-tag { font-size: 0.95rem; font-weight: bold; color: #dc3545; display: inline-block; margin-top: 5px; }
+        .receipt-list { max-height: 42vh; overflow-y: auto; }
+        .stats-banner { background: #fff; padding: 15px; border-radius: 12px; border: 1px solid #eef2f5; margin-bottom: 20px; }
+        @media print {
+            body * { visibility: hidden; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea { position: absolute; left: 0; top: 0; width: 100%; font-family: monospace; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- بار التنقيب العلوي -->
+    <nav class="navbar navbar-dark sticky-top">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand fw-bold text-white fs-3">💀 نظام كاشير مطعم فودو / VOODOO</span>
+            <div class="d-flex align-items-center gap-2 text-white">
+                <span id="liveClock" class="badge bg-secondary p-2 fs-6"></span>
+            </div>
+        </nav>
+
+    <div class="container-fluid px-4 mt-3">
+        <div class="row g-4">
+            
+            <!-- الجزء اليمين: أقسام وأصناف فودو بالكامل -->
+            <div class="col-lg-8 menu-section">
+                
+                <!-- لوحة الإيرادات السريعة للكاشير -->
+                <div class="row g-2 stats-banner text-center">
+                    <div class="col-6 border-end">
+                        <span class="text-muted d-block small">إجمالي مبيعات اليوم</span>
+                        <span id="totalSales" class="fw-bold text-success fs-4">0 ج.م</span>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted d-block small">عدد بونات البيع</span>
+                        <span id="ordersCount" class="fw-bold text-dark fs-4">0</span>
+                    </div>
+                </div>
+
+                <!-- قسم شاورما فراخ -->
+                <div class="category-title">🌯 شاورما فراخ</div>
+                <div class="row g-2 mt-2">
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('شاورما فراخ - سوري', 70)">شاورما فراخ <br><span class="price-tag">سوري: 70 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('شاورما فراخ - فرنساوي', 75)">شاورما فراخ <br><span class="price-tag">فرنساوي: 75 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('شاورما فراخ وبطاطس - سوري', 75)">شاورما فراخ وبطاطس <br><span class="price-tag">سوري: 75 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('شاورما فراخ وبطاطس - فرنساوي', 80)">شاورما فراخ وبطاطس <br><span class="price-tag">فرنساوي: 80 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('شاورما فراخ موتزاريلا - سوري', 80)">شاورما فراخ موتزاريلا <br><span class="price-tag">سوري: 80 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('شاورما فراخ موتزاريلا - فرنساوي', 85)">شاورما فراخ موتزاريلا <br><span class="price-tag">فرنساوي: 85 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('شاورما عيش كيزر', 50)">شاورما عيش كيزر <br><span class="price-tag">السعر: 50 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('شاورما عيش شامي', 50)">شاورما عيش شامي <br><span class="price-tag">السعر: 50 ج</span></button></div>
+                </div>
+
+                <!-- قسم سوري شرقي -->
+                <div class="category-title">🔥 سندوتشات سوري شرقي</div>
+                <div class="row g-2 mt-2">
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس - سوري', 30)">سندوتش بطاطس <br><span class="price-tag">سوري: 30 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس - فرنساوي', 35)">سندوتش بطاطس <br><span class="price-tag">فرنساوي: 35 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس رومي - سوري', 40)">سندوتش بطاطس رومي <br><span class="price-tag">سوري: 40 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس رومي - فرنساوي', 45)">سندوتش بطاطس رومي <br><span class="price-tag">فرنساوي: 45 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس موتزاريلا - سوري', 40)">سندوتش بطاطس موتزاريلا <br><span class="price-tag">سوري: 40 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس موتزاريلا - فرنساوي', 45)">سندوتش بطاطس موتزاريلا <br><span class="price-tag">فرنساوي: 45 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس كبير - سوري', 40)">سندوتش بطاطس كبير <br><span class="price-tag">سوري: 40 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس كبير - فرنساوي', 45)">سندوتش بطاطس كبير <br><span class="price-tag">فرنساوي: 45 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس شيدر - سوري', 40)">سندوتش بطاطس شيدر <br><span class="price-tag">سوري: 40 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس شيدر - فرنساوي', 45)">سندوتش بطاطس شيدر <br><span class="price-tag">فرنساوي: 45 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس مع فلافل - سوري', 35)">سندوتش بطاطس مع فلافل <br><span class="price-tag">سوري: 35 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بطاطس مع فلافل - فرنساوي', 40)">سندوتش بطاطس مع فلافل <br><span class="price-tag">فرنساوي: 40 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('فلافل - سوري', 30)">فلافل <br><span class="price-tag">سوري: 30 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('فلافل - فرنساوي', 35)">فلافل <br><span class="price-tag">فرنساوي: 35 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('كبيبة سوري - سوري', 40)">كبيبة سوري <br><span class="price-tag">سوري: 40 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('كبيبة سوري - فرنساوي', 45)">كبيبة سوري <br><span class="price-tag">فرنساوي: 45 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('كفتة مع بطاطس - سوري', 50)">كفتة مع بطاطس <br><span class="price-tag">سوري: 50 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('كفتة مع بطاطس - فرنساوي', 60)">كفتة مع بطاطس <br><span class="price-tag">فرنساوي: 60 ج</span></button></div>
+                </div>
+
+                <!-- قسم سوري غربي -->
+                <div class="category-title">🔥 سندوتشات سوري غربي</div>
+                <div class="row g-2 mt-2 mb-5">
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش هوت دوج - سوري', 40)">سندوتش هوت دوج <br><span class="price-tag">سوري: 40 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش هوت دوج - فرنساوي', 50)">سندوتش هوت دوج <br><span class="price-tag">فرنساوي: 50 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بانية اطياب - سوري', 40)">سندوتش بانية اطياب <br><span class="price-tag">سوري: 40 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش بانية اطياب - فرنساوي', 50)">سندوتش بانية اطياب <br><span class="price-tag">فرنساوي: 50 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش كرسبي - سوري', 75)">سندوتش كرسبي <br><span class="price-tag">سوري: 75 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش كرسبي - فرنساوي', 80)">سندوتش كرسبي <br><span class="price-tag">فرنساوي: 80 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش اسكالوب - سوري', 75)">سندوتش اسكالوب <br><span class="price-tag">سوري: 75 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش اسكالوب - فرنساوي', 80)">سندوتش اسكالوب <br><span class="price-tag">فرنساوي: 80 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش كرانشي - سوري', 75)">سندوتش كرانشي <br><span class="price-tag">سوري: 75 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش كرانشي - فرنساوي', 80)">سندوتش كرانشي <br><span class="price-tag">فرنساوي: 80 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش فاهيتا - سوري', 75)">سندوتش فاهيتا <br><span class="price-tag">سوري: 75 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش فاهيتا - فرنساوي', 80)">سندوتش فاهيتا <br><span class="price-tag">فرنساوي: 80 ج</span></button></div>
+                    <div class="col-md-4"><button class="item-btn" onclick="addToCart('سندوتش مكسيكانو - سوري', 80)">سندوتش مكسيكانو <br><span class="price-tag">سوري: 80 ج</span></button></div>
+                </div>
+
+            </div>
+
+            <!-- الجزء الشمال: بون الفاتورة الحالية الجاهز للحفظ والطباعة -->
+            <div class="col-lg-4">
+                <div class="receipt-section p-4">
+                    <div>
+                        <h4 class="text-center fw-bold border-bottom pb-2 text-secondary">🧾 بون الحساب الحالي</h4>
+                        <div class="receipt-list my-3" id="cartItems">
+                            <p class="text-center text-muted py-5">الفاتورة فارغة.. اضغط على الأصناف للإضافة</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-3 mb-3">
+                            <h4 class="fw-bold m-0">الإجمالي النهائي:</h4>
+                            <h2 class="text-danger fw-bold m-0" id="cartTotal">0 ج.م</h2>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-danger w-25" onclick="clearCart()">مسح</button>
+                            <button class="btn btn-danger w-75 py-3 fw-bold fs-5 shadow-sm" onclick="checkoutOrder()">حفظ + طباعة البون 🖨️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- شيت الفاتورة المخفي اللي بيروح للمكنة الحرارية مباشرة -->
+    <div id="printArea" style="display: none;"></div>
+
+    <script>
+        // الرابط المحلي (سيبه كدة وأنت بتجرب، ولما ترفع أونلاين استبدله برابط Koyeb أو Render)
+        const API_BASE_URL = "http://127.0.0.1:5000";
+
+        let cart = [];
+        let cartTotal = 0;
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name: name, price: price, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted py-5">الفاتورة فارغة.. اضغط على الأصناف للإضافة</p>';
+                document.getElementById('cartTotal').innerText = "0 ج.م";
+                cartTotal = 0;
+                return;
+            }
+
+            container.innerHTML = '';
+            cartTotal = 0;
+
+            cart.forEach((item, index) => {
+                let itemTotal = item.price * item.qty;
+                cartTotal += itemTotal;
+                container.innerHTML += `
+                    <div class="d-flex justify-content-between align-items-center mb-2 bg-light p-2 rounded">
+                        <div>
+                            <span class="fw-bold text-dark" style="font-size:0.95rem;">${item.name}</span> <br>
+                            <small class="text-muted">${item.price} ج × ${item.qty}</small>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fw-bold text-danger">${itemTotal} ج</span>
+                            <button class="btn btn-sm text-danger fw-bold" onclick="removeItem(${index})">×</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('cartTotal').innerText = cartTotal + " ج.م";
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        async function checkoutOrder() {
+            if (cart.length === 0) return;
+
+            const orderData = {
+                items: cart,
+                total_price: cartTotal
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/cashier/save-order`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    printReceipt(result.order_id, result.time, orderData);
+                    clearCart();
+                    updateStats();
+                } else {
+                    alert("حدثت مشكلة أثناء حفظ الطلب في السيرفر");
+                }
+            } catch (error) {
+                alert("خطأ! السيرفر مش شغال أو رابط الاستضافة فيه مشكلة.");
+            }
+        }
+
+        function printReceipt(orderId, orderTime, orderData) {
+            const printArea = document.getElementById('printArea');
+            let itemsHTML = orderData.items.map(item => `
+                <div style="display: flex; justify-content: space-between; direction: rtl; margin-bottom: 6px; font-size: 14px;">
+                    <span>${item.name} x${item.qty}</span>
+                    <span>${item.price * item.qty} ج</span>
+                </div>
+            `).join('');
+
+            printArea.innerHTML = `
+                <div style="width: 260px; margin: 0 auto; padding: 5px; font-family: monospace; text-align: center; color:#000;">
+                    <h2 style="margin:0; font-size:22px;">💀 VOODOO 💀</h2>
+                    <h4 style="margin:5px 0;">مطعم فودو</h4>
+                    <p style="font-size:11px; margin:2px 0;">الوقت: ${orderTime}</p>
+                    <p>===============================</p>
+                    <h3 style="margin:5px 0;">بون مبيعات رقم: #${orderId}</h3>
+                    <p>===============================</p>
+                    <div style="text-align: right; margin-top:10px;">
+                        ${itemsHTML}
+                    </div>
+                    <p>===============================</p>
+                    <h3 style="display: flex; justify-content: space-between; direction: rtl; margin:10px 0; font-size:18px;">
+                        <span>الإجمالي:</span>
+                        <span>${orderData.total_price} ج.م</span>
+                    </h3>
+                    <p style="margin-top:15px; font-size:12px;">صُنع بواسطة شركة 1O2 للخدمات الرقمية</p>
+                </div>
+            `;
+            window.print();
+        }
+
+        async function updateStats() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/cashier/stats`);
+                const data = await response.json();
+                document.getElementById('totalSales').innerText = data.total_sales + " ج.م";
+                document.getElementById('ordersCount').innerText = data.orders_count;
+            } catch (e) { console.log("جلب الإحصائيات فشل"); }
+        }
+
+        setInterval(() => {
+            document.getElementById('liveClock').innerText = new Date().toLocaleTimeString('ar-EG');
+        }, 1000);
+
+        updateStats();
+    </script>
+</body>
+</html>
